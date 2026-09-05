@@ -1,0 +1,44 @@
+# ============================================================
+# 通用架构师框架仓 · 云原生构建流水线（.cnb.yml）
+# 仓库：tongyongyuanjiagoshikuangjia（统一框架单独库）
+# 核心机制：
+#   - 静态校验：preset/registry 完整性 + JSON 语法（机器强制）
+#   - 知识库入库：knowledge:update 将 docs/README 切片向量化，
+#     供云端 @CodeBuddy 对话 RAG 检索（embedding 用 hunyuan）
+# 触发：main 分支 push 时自动执行（含 PR 合入 main）
+# ============================================================
+main:
+  push:
+    - name: framework integrity check
+      docker:
+        image: python:3.11
+      stages:
+        - name: static check
+          script: |
+            set -e
+            echo "==== 统一框架完整性静态校验 ===="
+            test -f preset/architect-common-team-0903/preset.yml && echo "  OK preset.yml"
+            test -f preset/architect-common-team-0903/agent.cordis.yml && echo "  OK agent.cordis.yml"
+            test -f registry/industry-registry-0903.json && echo "  OK industry-registry-0903.json"
+            test -f registry/hybrid-registry-0903.json && echo "  OK hybrid-registry-0903.json"
+            python3 - <<'PY'
+            import json
+            for f in ["registry/industry-registry-0903.json", "registry/hybrid-registry-0903.json"]:
+                data = json.load(open(f, encoding="utf-8"))
+                key = "industries" if "industries" in data else "seed_hybrids"
+                print(f"  JSON OK {f} ({len(data[key])} entries)")
+            PY
+            echo "==== 新增代替修改校验 ===="
+            if git diff HEAD^ HEAD --name-only 2>/dev/null | grep -q '^registry/'; then
+              echo "  registry 变更需遵守：只追加新 id，禁止改写旧条目（人工评审复核）"
+            fi
+            echo "静态校验通过"
+    - name: build knowledge base
+      stages:
+        - name: knowledge update
+          type: knowledge:update
+          options:
+            include: "**/*.md"
+            exclude:
+              - "node_modules/**"
+              - ".git/**"
