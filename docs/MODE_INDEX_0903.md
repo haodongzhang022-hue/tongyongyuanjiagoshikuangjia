@@ -1,4 +1,5 @@
 # 模式总纲索引 · MODE_INDEX_0903.md
+> 路由自动判定接线见 docs/ROUTER_TRIGGER_0903.md；领域包模板见 domains/_template/（game v0.1 已建）。
 
 > 全量规则以 preset/architect-common-team-0903/agent.cordis.yml（persona）为准；本文档是一页速查。
 

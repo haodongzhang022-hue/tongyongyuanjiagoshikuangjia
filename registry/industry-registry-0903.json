@@ -1,6 +1,6 @@
 {
   "mode": "architect-common-team-0903",
-  "schema_version": "0903.0",
+  "schema_version": "0903.1",
   "trunk_ref": "preset architect-common-team-0903（主干继承 architect-common-team-0831；新增代替修改，0831/0901 不动）",
   "router": {
     "default_industry": "generic",
@@ -91,14 +91,14 @@
         "副本",
         "局内"
       ],
-      "domain_package": "domains/game/（待建：knowledge.md / pipeline.md / gates.md / roles.md）",
+      "domain_package": "domains/game/（v0.1 已建：knowledge/pipeline/gates/roles，待 jiagoushi 行业库对接迁移扩充）",
       "gate_group": "game 门禁组（待建：核心循环完整 → 数值平衡 → 性能预算 → 合规发布）",
       "preset_ref": null,
       "recommended_hybrids": [
         "game+video",
         "software+game"
       ],
-      "notes": "建议首建领域包内容：核心玩法循环 / 数值架构 / 增量资源管线 / 性能预算 / 多端发布。"
+      "notes": "领域包 v0.1 seed-skeleton 已建（2026-09-03）：核心循环/数值/内容/性能/合规；待行业库（jiagoushi）就位后迁移。"
     },
     {
       "id": "video",
@@ -122,14 +122,14 @@
         "后期",
         "卡点"
       ],
-      "domain_package": "domains/video/（待建：knowledge.md / pipeline.md / gates.md / roles.md）",
+      "domain_package": "domains/video/（待建：可复制 domains/_template 四件套起步）",
       "gate_group": "video 门禁组（待建：脚本完整 → 成片一致 → 音量/字幕合规 → 平台规范）",
       "preset_ref": null,
       "recommended_hybrids": [
         "video+novel",
         "game+video"
       ],
-      "notes": "内容创作向；与 novel 大量共通（叙事结构），领域包可互相引用。"
+      "notes": "模板已就位（domains/_template）；与 novel 叙事结构共通可互相引用。"
     },
     {
       "id": "novel",
@@ -151,14 +151,14 @@
         "番外",
         "开篇"
       ],
-      "domain_package": "domains/novel/（待建：knowledge.md / pipeline.md / gates.md / roles.md）",
+      "domain_package": "domains/novel/（待建：可复制 domains/_template 四件套起步）",
       "gate_group": "novel 门禁组（待建：世界观一致性 → 人物行动逻辑 → 章节节奏 → 连载发布）",
       "preset_ref": null,
       "recommended_hybrids": [
         "novel+video",
         "novel+game"
       ],
-      "notes": "文本向；注意与 software 的工程方法差异（叙事逻辑 ≠ 代码逻辑）。"
+      "notes": "模板已就位（domains/_template）；文本向，与 software 工程方法差异显著。"
     },
     {
       "id": "software",

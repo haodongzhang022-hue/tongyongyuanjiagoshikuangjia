@@ -10,6 +10,7 @@
 ├── preset/                   模式本体（DSH agent preset：persona 全规则）
 ├── registry/                 机器可读注册表（行业索引 / 混合角色索引）
 ├── docs/                     人类可读设计文档
+├── domains/                   领域包（_template 模板 + game v0.1 + 待建 industry）
 game 行业库（jiagoushi 等，独立仓） ← 游戏开发架构师细分项目，依赖本框架
 秘书团项目库（独立仓，待建）       ← 秘书团队项目
 整合库（独立仓，待对接）           ← 各部分整合后形成完整体系
@@ -28,6 +29,9 @@ game 行业库（jiagoushi 等，独立仓） ← 游戏开发架构师细分项
 | `docs/ROUTING_LAYER_0903.md` | 路由层设计 | 路由判定 / 管线装配 / 扩展协议 / 高可用 |
 | `docs/HYBRID_ROLES_0903.md` | 跨行业角色层设计 | 混合人才注册 / 专职→混合→兜底 / 跨域纪律 |
 | `docs/MODE_INDEX_0903.md` | 模式总纲索引 | 一页看懂 0903 全部硬规则 |
+| `domains/_template/` | 领域包模板 | 四件套（knowledge/pipeline/gates/roles），新行业拷贝即用 |
+| `domains/game/` | 游戏领域包 v0.1 | seed-skeleton，待 jiagoushi 行业库对接迁移 |
+| `docs/ROUTER_TRIGGER_0903.md` | 路由自动判定接线 | 事件驱动全自动路由（trigger 规范） |
 
 ## 核心信念
 
@@ -36,6 +40,7 @@ game 行业库（jiagoushi 等，独立仓） ← 游戏开发架构师细分项
 3. **主干 vs 领域差异**：各行业都要的机制进主干（本仓）；行业特有知识/门禁/管线/角色进该行业领域包（行业库）；
 4. **跨行业角色**：一个角色可同时掌握多个行业领域知识（混合型人才），专职 → 混合 → 通用兜底；
 5. **新增代替修改**：升级 = 新版本新库，旧版本（0831/0901）原样保留、独立演进。
+6. **当前进度**：领域包模板与 game 领域包 v0.1 已入仓；路由自动判定 trigger 规范已定义（ROUTER_TRIGGER_0903.md），待 DSH 侧接线；jiagoushi/秘书团/整合库为后续独立仓对接。
 
 ## 协作方式
 
